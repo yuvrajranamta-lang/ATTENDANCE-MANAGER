@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172554" />
+  <title>Student Attendance Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SA</div>
+      <div>
+        <p class="eyebrow">CLASSROOM TOOLS</p>
+        <h1>Student Attendance Manager</h1>
+      </div>
+    </div>
+    <div class="today-pill"><span class="status-dot"></span><span id="todayDate">Today</span></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-block">
+      <div>
+        <p class="eyebrow accent">ATTENDANCE DASHBOARD</p>
+        <h2>Manage your class, <span>one day at a time.</span></h2>
+        <p class="subheading">Add students and keep a clear record of who is present and absent.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">📋</div>
+    </section>
+
+    <section class="stats-grid" aria-label="Attendance summary">
+      <article class="stat-card total-card">
+        <div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon">👥</span></div>
+        <p class="stat-number" id="totalCount">0</p>
+        <p class="stat-note">Students in this class</p>
+      </article>
+      <article class="stat-card present-card">
+        <div class="stat-top"><span class="stat-label">Present</span><span class="stat-icon">✓</span></div>
+        <p class="stat-number" id="presentCount">0</p>
+        <p class="stat-note">Marked present today</p>
+      </article>
+      <article class="stat-card absent-card">
+        <div class="stat-top"><span class="stat-label">Absent</span><span class="stat-icon">×</span></div>
+        <p class="stat-number" id="absentCount">0</p>
+        <p class="stat-note">Marked absent today</p>
+      </article>
+      <article class="stat-card unmarked-card">
+        <div class="stat-top"><span class="stat-label">Not marked</span><span class="stat-icon">◷</span></div>
+        <p class="stat-number" id="unmarkedCount">0</p>
+        <p class="stat-note">Waiting for attendance</p>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CLASS ROSTER</p>
+          <h3>Students</h3>
+        </div>
+        <span class="roster-count" id="rosterCount">0 students</span>
+      </div>
+
+      <form class="add-student-form" id="addStudentForm">
+        <label class="sr-only" for="studentName">Student name</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">＋</span>
+          <input id="studentName" type="text" maxlength="60" placeholder="Enter student name..." autocomplete="off" required />
+        </div>
+        <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Add student</button>
+      </form>
+      <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter students">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="present">Present</button>
+          <button class="filter-button" type="button" data-filter="absent">Absent</button>
+          <button class="filter-button" type="button" data-filter="unmarked">Not marked</button>
+        </div>
+        <button class="text-button" id="clearAllButton" type="button">Clear all</button>
+      </div>
+
+      <div class="student-list" id="studentList" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration" aria-hidden="true">🗂️</div>
+          <h4>No students added yet</h4>
+          <p>Enter a student's name above and select <strong>Add student</strong> to begin.</p>
+        </div>
+      </div>
+      <footer class="workspace-footer">
+        <span>Attendance updates automatically.</span>
+        <span class="saved-indicator"><span class="status-dot"></span> Saved on this device</span>
+      </footer>
+    </section>
+    <p class="page-footnote">A simple attendance tool made with HTML, CSS and JavaScript.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
